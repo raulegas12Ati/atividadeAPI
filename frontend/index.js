@@ -42,17 +42,26 @@ async function carregarRankingJogadores() {
     const resposta = await fetch('http://localhost:3333/jogadores')
     const jogadores = await resposta.json()
     jogadores.forEach((jogador, index) => {
-      const divRanking = document.createElement('div')
-      divRanking.className = 'rankingJogador'
       const divPosicao = document.createElement('div')
-      divPosicao.className = 'posicao'
-      divPosicao.textContent = index + 1
-      const divDados = document.createElement('div')
-      divDados.className = 'dadosJogador'
-      divDados.innerHTML = `${jogador.nome} &nbsp;&nbsp;&nbsp; ${jogador.score} &nbsp; ID: ${jogador.id}`
-      divRanking.appendChild(divPosicao)
-      divRanking.appendChild(divDados)
-      container.appendChild(divRanking)
+      divPosicao.className = 'posição'
+      const spanNumero = document.createElement('span')
+      spanNumero.className = 'numero-posicao'
+      spanNumero.textContent = index + 1
+      const spanNome = document.createElement('span')
+      spanNome.className = 'nome-jogador'
+      spanNome.textContent = jogador.nome
+      const spanPontos = document.createElement('span')
+      spanPontos.className = 'pontos'
+      spanPontos.textContent = jogador.score
+      const btnDelete = document.createElement('button')
+      btnDelete.className = 'btn-delete'
+      btnDelete.textContent = '🗑️'
+      btnDelete.addEventListener('click', () => deletarJogador(jogador.id))
+      divPosicao.appendChild(spanNumero)
+      divPosicao.appendChild(spanNome)
+      divPosicao.appendChild(spanPontos)
+      divPosicao.appendChild(btnDelete)
+      container.appendChild(divPosicao)
     })
   } catch (erro) {
     container.innerHTML = '<p>Erro ao carregar ranking.</p>'
@@ -60,4 +69,19 @@ async function carregarRankingJogadores() {
 }
 
 document.addEventListener('DOMContentLoaded', carregarRankingJogadores)
+
+async function deletarJogador(id) {
+  try {
+    const resposta = await fetch(`http://localhost:3333/jogadores/${id}`, {
+      method: 'DELETE'
+    })
+    const dados = await resposta.json()
+    if (dados && dados.message) {
+      alert(dados.message)
+    }
+    carregarRankingJogadores()
+  } catch (erro) {
+    console.error('erro ao deletar jogador', erro)
+  }
+}
 

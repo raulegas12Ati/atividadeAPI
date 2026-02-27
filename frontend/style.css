@@ -44,6 +44,12 @@ h1 {
   background: #388e3c;
 }
 
+/* esconder botão de menu sem afetar o comportamento JS */
+.menu-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .menu {
   position: fixed;
   top: 0;
@@ -109,4 +115,78 @@ h1 {
   display: flex;
   align-items: center;
   gap: 32px;
+}
+
+.posição {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  gap: 32px;
+}
+
+.numero-posicao {
+  background: #4CAF50;
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.nome-jogador {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.pontos {
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.btn-delete {
+  background: #ff6b6b;
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+  margin-left: auto;
+}
+
+.btn-delete:hover {
+  background: #ff5252;
+}
+
+.cadastrar {
+  text-align: center;
+  margin: 24px auto;
+}
+
+.cadastrar a {
+  display: inline-block;
+  background: #4CAF50;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-size: 1rem;
+}
+
+.cadastrar a:hover {
+  background: #388e3c;
 }

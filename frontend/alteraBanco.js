@@ -36,7 +36,7 @@ async function criarJogador(evento) {
         return
     }
 
-    console.log(message)
+    alert(message)
 }
 
 
